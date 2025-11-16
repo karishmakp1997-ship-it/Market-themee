@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ThemeMarket-Website</title>
+    <link rel="stylesheet" href="temp.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet" />
+    <style>
+        @keyframes smoothSpinY {
+            0% {
+                transform: rotateY(0deg);
+            }
+
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .success-tick {
+            width: 150px;
+            height: 150px;
+            display: block;
+            margin: 0 auto 10px auto;
+            animation: smoothSpinY 2s linear infinite;
+            backface-visibility: hidden;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg" style="height: 20vh;">
+        <div class="container d-flex justify-content-between">
+            <h1 class="fw-bold fs-1 mb-2 text-white" style="font-family:'Times New Roman', serif;"> <i>ThemeMarket</i>
+            </h1>
+            <div class="fs-1"><i class='bx bx-x' style='color:#fbf9f9 '></i></div>
+
+        </div>
+    </nav>
+    <div id="loadingScreen" style="
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:#fff;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+">
+        <div class="spinner-border text-success mb-3" role="status" style="width:3rem;height:3rem;">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <div class="fw-semibold fs-4 text-dark">Loading...</div>
+    </div>
+    <div class="container py-4 text-center">
+        <img id="tickImg" src="images/sss.png" class="success-tick mb-2" alt="Success">
+
+        <h2 class="fw-bold my-2" style="font-size:2.4rem;">Payment Successful</h2>
+        <div class="mb-3" style="font-size:1.35rem;">
+            Successful Paid <span class="fw-bold">US$ 191.00</span>
+        </div>
+
+        <div class="mb-0 text-start" style="max-width:470px;margin:auto;font-size:1.3rem;">
+            <b>Payment Details</b>
+        </div>
+        <div class="shadowed-box mx-auto mb-4 mt-2 px-4 py-3" style="max-width:470px;">
+            <div class="row mb-2 fs-5">
+                <div class="col-7 fw-semibold text-secondary">Transaction ID</div>
+                <div class="col-5 fw-bold text-dark text-end">356144228732</div>
+            </div>
+            <div class="row mb-2 fs-5">
+                <div class="col-7 fw-semibold text-secondary">Date</div>
+                <div class="col-5 fw-bold text-dark text-end">21 May 2025</div>
+            </div>
+            <div class="row mb-2 fs-5">
+                <div class="col-7 fw-semibold text-secondary">Type of Transaction</div>
+                <div class="col-5 fw-bold text-dark text-end">Credit Card</div>
+            </div>
+            <div class="row mb-2 fs-5">
+                <div class="col-7 fw-semibold text-secondary">Amount</div>
+                <div class="col-5 fw-bold text-dark text-end">US$ 191.00</div>
+            </div>
+            <div class="row mb-2 fs-5">
+                <div class="col-7 fw-semibold text-secondary">Tax%</div>
+                <div class="col-5 fw-bold text-dark text-end">$90</div>
+            </div>
+            <div class="row fs-5">
+                <div class="col-7 fw-semibold text-secondary">Status</div>
+                <div class="col-5 fw-bold text-success text-end">Success</div>
+            </div>
+        </div>
+
+       <a href="index.html"> <button class="btn btn-success px-4 fw-semibold mt-3 shadow-sm" style="box-shadow:2px 6px 0 #d4ddcc;">Back to
+            Home</button></a>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', function () {
+            setTimeout(function () {
+                document.getElementById('loadingScreen').style.display = 'none';
+            }, 3000);
+        });
+        let yRot = 0;
+        setInterval(() => {
+            yRot += 360;
+            document.getElementById('tickImg').style.transform = `rotateY(${yRot}deg)`;
+        }, 2000);
+    </script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
